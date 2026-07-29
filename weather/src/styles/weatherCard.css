@@ -1,0 +1,78 @@
+.forecastCard {
+    background: #f0f4f8;
+    border-radius: 20px;
+    min-width: 90%;
+    font-family: sans-serif;
+}
+
+.forecastCard_header {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.forecastCard_row {
+    display: contents; /* чтобы каждая строка не ломала grid */
+}
+
+.forecastCard_time,
+.forecastCard_weather,
+.forecastCard_feels {
+    text-align: center;
+    align-self: center;
+}
+
+.forecastCard_weather {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.forecastCard_weather img {
+    width: 30px;
+    height: 30px;
+}
+.forecast-day{
+    margin-top: 8px;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0px 4px 10px 0px rgba(147,156,176,0.2);
+}
+.forecast-day__item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    /* padding-top: 10px;
+    padding-bottom: 10px; */
+
+}
+.forecast-day__item p:nth-child(2){
+    text-align: center;
+}
+.forecast-day h1{
+    text-align: left;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font: normal 500 18px/22px "YSText","YSText Fallback","YS Text",Arial,sans-serif;
+}
+.forecast-day__item p{
+    flex: 7 0;
+}
+.forecast-day__time{
+    font:normal 400 13px/16px "YSText","YSText Fallback","YS Text",Arial,sans-serif;
+}
+.forecast-day__temp{
+    font:normal 500 16px/20px "YSText","YSText Fallback","YS Text",Arial,sans-serif;
+}
+.forecast-day__item img{
+    flex: 2 0;
+    /* max-width: 50px; */
+}
+.threeDaysForecast{
+    /* border-radius: 20px; */
+}
+

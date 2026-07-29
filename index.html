@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="./weather/src/styles/reset.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <link rel="stylesheet" href="weather/src/styles/main.css">
+    <link rel="stylesheet" href="./weather/src/styles/menu.css">
+    <link rel="stylesheet" href="./weather/src/styles/tablist.css">
+    <link rel="stylesheet" href="./weather/src/styles/weatherCard.css">
+    <link rel="stylesheet" href="./weather/src/styles/slider.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="./weather/src/styles/welcome-window.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <div class="menu " role="button">
+        <span class="menu__burger"></span>
+        </div>
+   </div>  
+    <form action="" class="search__form">
+        <input type="text" class="search__form__input" id="search" placeholder="Введите название города">
+        <button class="search__form__button">
+            <img src="./weather/src/images/search-svgrepo-com.svg" alt="" class="search__form__button__img">
+        </button>
+        
+    </form>
+   
+    <div class="location container">
+        <button class="location__button"><img src="./weather/src/images/navigation-svgrepo-com.svg" class="location-image" alt="location"></button>
+    </div>
+</header>
+<section class="weatherContainer">
+
+</section>
+<section class="sliderDay__wrapper">
+    <div class="sliderDay__buttons">
+        <button class="slider-btn--prev"><img src="./arrow-left-svgrepo-com.svg" alt=""></button>
+        <button class="slider-btn--next"><img src="./arrow-right-svgrepo-com-2.svg" alt=""></button>
+    </div>
+    <ul class="forecast-hours">
+    </ul>
+</section>
+<section class="tabs_Container">
+    <div class="tablist-wrapper">
+        <div role="tablist" class="tabs_Container_tablist tablist-slider">
+            <button role="tab"  type="submit" class="tablist_button active" aria-selected="true" aria-controls="mainTabpanel" id="tab-main">Общий</button>
+            <button role="tab"  type="submit" class="tablist_button" aria-selected="false" aria-controls="gardenTabpanel" id="tab-garden">Сад и огород</button>
+            <button role="tab"  type="submit" class="tablist_button" aria-selected="false" aria-controls="roadsTabpanel" id="tab-roads">На дорогах</button>
+            <button role="tab"  type="submit" class="tablist_button" aria-selected="false" aria-controls="waterSportTabpanel" id="tab-water-sport">Водный спорт</button>
+            <button role="tab"  type="submit" class="tablist_button" aria-selected="false" aria-controls="fishingTabpanel" id="tab-fishing">Рыбалка</button>
+            <button role="tab"  type="submit" class="tablist_button" aria-selected="false" aria-controls="seazonsSportTabpanel" id="tab-seazons-sport">Летний спорт</button>
+            <button role="tab"  type="submit" class="tablist_button" aria-selected="false" aria-controls="pollenTabpanel" id="tab-pollen">Пыльца</button>
+        </div>
+    </div>
+    <div class="slider-wrapper">
+        <div class="btn-wrapper">
+            <button class="slider__prevBtn"><img src="./line.svg" alt=""></button>
+            <button class="slider__nextBtn"><img src="./line.svg" alt=""></button>
+        </div>
+        <div class="weatherWeek slider-track">
+            <div role="tabpanel" class="weatherWeek_tabs" aria-labelledby="tab-main" id="mainTabpanel"></div>
+            <div role="tabpanel" class="weatherWeek_tabs active" aria-labelledby="tab-garden" id="gardenTabpanel"></div>    
+            <div role="tabpanel" class="weatherWeek_tabs slide" aria-labelledby="tab-roads" id="roadsTabpanel"></div>    
+            <div role="tabpanel" class="weatherWeek_tabs slide" aria-labelledby="tab-water-sport" id="waterSportTabpanel"></div>    
+            <div role="tabpanel" class="weatherWeek_tabs slide" aria-labelledby="tab-fishing" id="fishingTabpanel"></div>    
+            <div role="tabpanel" class="weatherWeek_tabs slide" aria-labelledby="tab-seazons-sport" id="seazonsSportTabpanel"></div>    
+            <div role="tabpanel" class="weatherWeek_tabs slide" aria-labelledby="tab-pollen" id="pollenTabpanel"></div>           
+        </div>
+    </div>  
+</section>
+<section class="threeDaysForecast">
+    <div class="forecastCard">
+        <div class="forecastCard_rows">
+            <!-- Строки погоды будут динамически добавляться сюда через JS -->
+        </div>
+    </div>
+</section>
+<section class="FAQ">
+    <h1>FAQ</h1>
+    <div>
+        <div class="Faq-question">
+            <p>WeatherApi</p>
+            <img src="" alt="">
+        </div>
+    </div>
+</section>
+
+<!-- <aside class="search-history" id="searchHistory">
+    <h2>История поиска</h2>
+    <ul>
+      <li>Пример запроса 1</li>
+      <li>Пример запроса 2</li>
+      <li>Пример запроса 3</li>
+    </ul>
+  </aside> -->
+<section class="welcome-window">
+    <h1>Добро пожаловать </h1>
+    <p>Здесь вы можете:</p>
+    <ul>
+    <li>Узнать текущую погоду в любом городе</li>
+    <li>Посмотреть прогноз на несколько дней вперед</li>
+    <li>Отследить температуру, осадки, ветер и влажность</li>
+    <li>Сохранить любимые локации для быстрого доступа</li>
+</ul>
+    <h2>Как начать?</h2>
+    <ul>
+    <li>Введите название города в поиске.</li>
+    <li>Выберите нужную локацию.</li>
+    <li>Изучите текущие погодные условия и прогноз.</li>
+</ul>
+<div class="window-btn">
+    <button class="welcome-window_button">ДАЛЕЕ</button>
+    <p class="window-page">1/2</p>
+</div>
+</section>
+<section class="welcome-window">
+    <h1>Настройка API-ключа</h2>
+        <p>Для получения данных о погоде необходим API-ключ.</p>
+        <ul>
+            <li>Перейдите на сайт OpenWeatherMap.</li>
+            <li>Зарегистрируйте аккаунт.</li>
+            <li>В личном кабинете создайте API-ключ.</li>
+            <li>Скопируйте полученный ключ.</li>
+            <li>Вставьте его в настройки приложения.</li>
+        </ul>
+        <p>После этого сервис сможет получать актуальные данные о погоде.</p>
+        <p>Готово! 🎉 Теперь вы можете пользоваться всеми возможностями приложения.</p>
+        <div>
+            <p>⚠️ Новый API-ключ может активироваться не сразу. В некоторых случаях активация занимает от нескольких минут до нескольких часов.</p>
+        </div>
+    <div class="window-btn">
+        <button class="welcome-window_button">Начать работу</button>
+        <p class="window-page">2/2</p>
+    </div>
+</section>
+   
+    <script type="module" src="./weather/src/js/main.js"></script>
+</body>
+</html>

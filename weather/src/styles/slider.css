@@ -1,0 +1,132 @@
+.slider-track{
+    display: flex;
+    min-height: 137px;
+    transition: transform 0.5s ease;
+}
+.slider-wrapper{
+    position: relative;
+    touch-action: pan-y;
+    overflow: hidden;
+}
+
+
+.sliderDay__wrapper{
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+}
+.forecast-hours{
+    position: absolute;
+    display: flex;
+}
+.forecast-hours__item{
+    padding: 10px;
+    text-align: center;
+    
+        flex: 0 0 auto;
+        width: 70px;
+    
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    
+        padding: 10px;
+        border-radius: 12px;
+    
+        scroll-snap-align: center;
+    
+        transition: 0.2s;
+    
+}
+.forecast-hours__item:hover{
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    border-radius: 13px;
+}
+.forecast-hours__icon{
+    min-width: 50px;
+}
+.forecast-hours__temp{
+    font:normal 500 16px/20px "YSText","YSText Fallback","YS Text",Arial,sans-serif;
+
+}
+.forecast-hours__item--active{
+    background-color: rgb(210, 97, 206);
+    transform: scale(1.08);
+    background: #4fa3ff;
+}
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+
+    cursor: pointer;
+    z-index: 2;
+}
+
+.slider-btn--prev {
+    width: 24px;
+    left: 0;
+}
+.slider-btn--prev  img{
+    width: inherit;
+}
+.slider-btn--next {
+    width: 24px;
+    right: 0;
+}
+.slider-btn--next  img{
+    width: inherit;
+}
+/* 
+.forecast-hours {
+    display: flex;
+    gap: 10px;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+}
+
+.forecast-hours__item {
+    flex: 0 0 auto;
+    width: 70px;
+
+    text-align: center;
+    padding: 10px;
+
+    background: #f0f4f8;
+    border-radius: 10px;
+
+    scroll-snap-align: center;
+} */
+.sliderDay__wrapper{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.sliderDay__buttons{
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: stretch;
+    z-index: 3;
+}
+.forecast-hours.dragging {
+    cursor: grabbing;
+    cursor: -webkit-grabbing;
+}

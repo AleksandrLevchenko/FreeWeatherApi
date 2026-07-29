@@ -1,0 +1,37 @@
+.welcome-window{
+border-radius: 13px;
+margin: 10px;
+padding: 10px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+background-color: white;
+}
+.welcome-window h1{
+    font-size: 32px;
+    font-weight: 700;
+
+}
+.welcome-window ul{
+    font-size: 24px;
+}
+.welcome-window ul li{
+    font-size: 16px;
+}
+.window-btn{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-self: end;
+    min-width: 25%;
+}
+.welcome-window_button{
+    border-radius: 15px;
+    background: orange;
+    padding: 3px;
+}
+.window-page{
+    color: rgb(133, 133, 133);
+}

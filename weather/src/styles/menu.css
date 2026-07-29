@@ -1,0 +1,42 @@
+.menu{
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 30px;
+    height: 23px;
+    z-index: 150;
+    }
+    .menu__burger {
+        color: aliceblue;
+        width: 30px;
+        height: 2px;
+        background-color: #fbfbfb;
+        
+    }
+    .menu::before, .menu::after{
+        color: #fbfbfb;
+        content: '';
+        position: absolute;
+        background-color: #fbfbfb;
+        width: 30px;
+        height: 2px;
+        transition: all 0.1s ease 0s;
+    }
+    .menu::before{
+        top: 0px;
+    }
+    .menu::after{
+        bottom: 0px;
+    }
+    .menu.active span{
+        transform: scale(0);
+    }
+    .menu.active::before{
+        top: 50%;
+        transform: rotate(-45deg) translate(0,-50%);
+    }
+    .menu.active::after{
+        top: 50%;
+        transform: rotate(45deg) translate(0,50%);
+    }

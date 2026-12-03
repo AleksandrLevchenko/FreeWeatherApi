@@ -51,6 +51,25 @@ function displayWeather(weatherData){
         mountForecastHours(sliderDay,weatherData.forecastDays);
         initHoursSlider();
 }
+async function initDefaultWeather() {
+    const savedCities = JSON.parse(localStorage.getItem('key') || '[]');
+
+    // Если история пустая — загружаем Санкт-Петербург
+    // Если история есть — последний выбранный город
+    const initialCity = savedCities[0] || 'Saint Petersburg';
+
+    try {
+        const weatherData = await updateWeatherCity(initialCity);
+
+        displayWeather(weatherData);
+
+        // Сохраняем город в историю
+        saveHistoryItem(weatherData.name);
+    } catch (error) {
+        showError(weatherContainer, error.message);
+    }
+}
+
 initHistoryItem(updateWeatherCity,displayWeather)
 form.addEventListener('submit',async function(event){
     event.preventDefault()
@@ -64,4 +83,4 @@ form.addEventListener('submit',async function(event){
         showError(weatherContainer,error.message)
     }  
 })  
-
+initDefaultWeather()

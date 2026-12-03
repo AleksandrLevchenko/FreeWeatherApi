@@ -8,35 +8,8 @@ import {
     renderPolenForecast,
 } from './weatherCard.js'
 
-import { initSwipe } from './sliders/gestureManager.js';
+import { initHoursSlider,enableTouchSwipe } from './sliders.js';
 
-//===================DOM
-//==========tabs and panels
-//tab buttons /кнопки
-const tabButtons=document.querySelectorAll('[role="tab"]');
-//tab panels /панель от кнопок
-const tabPanels =document.querySelectorAll('[role="tabpanel"]');
-//buttons
-let prevBtn=document.querySelector('.slider__prevBtn')
-let nextBtn=document.querySelector('.slider__nextBtn')
-// console.log(prevBtn,nextBtn)
-//==========слайдер
-const sliderTrack =document.querySelector('.slider-track')
-const tablistSlider=document.querySelector('.tablist-slider')
-
-
-//==STATE
-let currentIndex=0
-//=======================
-// Это настоящий lazy-loading, но без async — лучший вариант для UI.
-const renderedTabs= new Set()
-//состояние анимации
-let currentTranslate= 0;
-let targetTranslate=0;
-let animationFrameId=null;
-
-//функциии рендера
-//id-tabpanel -> render fn
 export const forecastTabs={
     mainTabpanel:renderGeneralForecast,
     gardenTabpanel:renderGardenForecast,
@@ -48,86 +21,113 @@ export const forecastTabs={
 }
 //иницыализация таба
 export function initTabs(weatherData){
-    tabButtons.forEach((button,index)=>{
+    const state={
+        //==STATE
+currentIndex:0,
+//=======================
+// Это lazy-loading, но без async — лучший вариант для UI.
+renderedTabs: new Set(),
+//состояние анимации
+ currentTranslate: 0,
+ targetTranslate:0,
+ animationFrameId:null,
+
+ //===================DOM
+//==========tabs and panels
+//tab buttons /кнопки
+ tabButtons:document.querySelectorAll('[role="tab"]'),
+//tab panels /панель от кнопок
+ tabPanels:document.querySelectorAll('[role="tabpanel"]'),
+//buttons
+ prevBtn:document.querySelector('.slider__prevBtn'),
+ nextBtn:document.querySelector('.slider__nextBtn'),
+// console.log(prevBtn,nextBtn)
+//==========слайдер
+sliderTrack :document.querySelector('.slider-track'),
+tablistSlider:document.querySelector('.tablist-slider'),
+    }
+
+
+
+    state.tabButtons.forEach((button,index)=>{
         button.addEventListener('click',()=>{
-            setActiveIndex(index,weatherData)
+            setActiveIndex(state,index,weatherData)
         })
     })
     
-    prevBtn.addEventListener('click',()=>{
-        setActiveIndex(currentIndex-1,weatherData)
+    state.prevBtn.addEventListener('click',()=>{
+        setActiveIndex(state,state.currentIndex-1,weatherData)
     })
-    nextBtn.addEventListener('click',()=>{
-        setActiveIndex(currentIndex+1,weatherData)
+    state.nextBtn.addEventListener('click',()=>{
+        setActiveIndex(state,state.currentIndex+1,weatherData)
     })
-    // initSwipe(weatherData);
-    initSwipe(sliderTrack,
-        () => setActiveIndex(currentIndex + 1, weatherData),
-        () => setActiveIndex(currentIndex - 1, weatherData)
+    // initTabsSwipe(weatherData);
+    enableTouchSwipe(state.sliderTrack,
+        () => setActiveIndex(state,state.currentIndex + 1, weatherData),
+        () => setActiveIndex(state,state.currentIndex - 1, weatherData)
     );
 
     // optional: swipe tablist as navigation
-    initSwipe(tablistSlider,
-        () => setActiveIndex(currentIndex + 1, weatherData),
-        () => setActiveIndex(currentIndex - 1, weatherData)
+    enableTouchSwipe(state.tablistSlider,
+        () => setActiveIndex(state,state.currentIndex + 1, weatherData),
+        () => setActiveIndex(state,state.currentIndex - 1, weatherData)
     );
    
-    setActiveIndex(0,weatherData)//стартовый таб
+    setActiveIndex(state,0,weatherData)//стартовый таб
 }
 
 
-function setActiveIndex(index, weatherData) {
-    if (index < 0 || index >= tabPanels.length) return;
+function setActiveIndex(state,index, weatherData) {
+    if (index < 0 || index >= state.tabPanels.length) return;
 
-    currentIndex = index;
+    state.currentIndex = index;
 
-    syncTabs();
-    syncPanels();
-    sliderTrack.style.transform=`translateX(-${currentIndex*100}%)`
-    centerActiveTab(index)
-    renderIfNeeded(weatherData);
+    syncTabs(state);
+    syncPanels(state);
+    state.sliderTrack.style.transform=`translateX(-${state.currentIndex*100}%)`
+    centerActiveTab(state,index)
+    renderIfNeeded(state,weatherData);
 }
 
-/* ================= SYNC ================= */
 
-function syncTabs() {
-    tabButtons.forEach((btn, i) => {
-        const active = i === currentIndex;
+function syncTabs(state) {
+    state.tabButtons.forEach((btn, i) => {
+        const active = i === state.currentIndex;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', active);
     });
 }
 
-function syncPanels() {
-    tabPanels.forEach((panel, i) => {
-        panel.classList.toggle('active', i === currentIndex);
+function syncPanels(state) {
+    state.tabPanels.forEach((panel, i) => {
+        panel.classList.toggle('active', i === state.currentIndex);
     });
 }
 /* ================= LAZY RENDER ================= */
 
-function renderIfNeeded(weatherData) {
-    const panel = tabPanels[currentIndex];
-    if (renderedTabs.has(panel.id)) return;
+function renderIfNeeded(state,weatherData) {
+    const panel = state.tabPanels[state.currentIndex];
+    if (state.renderedTabs.has(panel.id)) return;
 
     const renderFn = forecastTabs[panel.id];
     if (!renderFn) return;
 
     panel.innerHTML = renderFn(weatherData);
-    renderedTabs.add(panel.id);
+    state.renderedTabs.add(panel.id);
 }
 
 /* ================= TABLIST CENTER (rAF) ================= */
 
-function centerActiveTab(index) {
-    const activeTab = tabButtons[index];
+function centerActiveTab(state,index) {
+    const activeTab = state.tabButtons[state.currentIndex];
     if (!activeTab) return;
 
-    const wrapperWidth = tablistSlider.parentElement.clientWidth;
+    const wrapperWidth = state.tablistSlider.parentElement.clientWidth;
     const tabWidth = activeTab.clientWidth;
     const tabLeft = activeTab.offsetLeft;
-    const maxTranslate = tablistSlider.scrollWidth - wrapperWidth;
+    const maxTranslate = state.tablistSlider.scrollWidth - wrapperWidth;
 
-    targetTranslate = Math.max(
+    state.targetTranslate = Math.max(
         0,
         Math.min(
             tabLeft - wrapperWidth / 2 + tabWidth / 2,
@@ -135,20 +135,20 @@ function centerActiveTab(index) {
         )
     );
 
-    if (animationFrameId) cancelAnimationFrame(animationFrameId);
-    animateTablist();
+    if (state.animationFrameId) cancelAnimationFrame(state.animationFrameId);
+    animateTablist(state);
 }
 
-function animateTablist() {
-    currentTranslate += (targetTranslate - currentTranslate) * 0.12;
-    tablistSlider.style.transform =`translateX(-${currentTranslate}px)`;
+function animateTablist(state) {
+    state.currentTranslate += (state.targetTranslate - state.currentTranslate) * 0.12;
+    state.tablistSlider.style.transform =`translateX(-${state.currentTranslate}px)`;
 
-    if (Math.abs(targetTranslate - currentTranslate) > 0.5) {
-        animationFrameId = requestAnimationFrame(animateTablist);
+    if (Math.abs(state.targetTranslate - state.currentTranslate) > 0.5) {
+        state.animationFrameId = requestAnimationFrame(()=>animateTablist(state));
     } else {
-        currentTranslate = targetTranslate;
-        tablistSlider.style.transform =`translateX(-${currentTranslate}px)`;
-        animationFrameId = null;
+        state.currentTranslate = state.targetTranslate;
+        state.tablistSlider.style.transform =`translateX(-${state.currentTranslate}px)`;
+        state.animationFrameId = null;
     }
 }
 

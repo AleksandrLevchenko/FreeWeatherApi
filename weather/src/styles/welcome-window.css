@@ -1,37 +1,72 @@
-.welcome-window{
-border-radius: 13px;
-margin: 10px;
-padding: 10px;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-background-color: white;
+.welcome-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+
+    
 }
-.welcome-window h1{
+.welcome-modal.active{
+    display: flex;
+}
+.welcome-modal__content {
+    width: 100%;
+    max-width: 750px;
+}
+
+.welcome-window {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 13px;
+    padding: 25px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+
+    
+}
+.welcome-window.active{
+    display: flex;
+}
+.welcome-window h1 {
     font-size: 32px;
     font-weight: 700;
-
 }
-.welcome-window ul{
+
+.welcome-window ul {
     font-size: 24px;
 }
-.welcome-window ul li{
+
+.welcome-window ul li {
     font-size: 16px;
 }
-.window-btn{
+
+.window-btn {
     display: flex;
     justify-content: center;
     flex-direction: column;
-    align-self: end;
+    align-self: flex-end;
     min-width: 25%;
+    gap: 8px;
 }
-.welcome-window_button{
+
+.welcome-window__next,
+.welcome-window__back,
+.welcome-window__finish {
+    border: none;
     border-radius: 15px;
     background: orange;
-    padding: 3px;
+    padding: 8px 15px;
+    cursor: pointer;
 }
-.window-page{
+
+.window-page {
     color: rgb(133, 133, 133);
 }

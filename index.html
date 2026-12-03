@@ -15,14 +15,32 @@
     <link rel="stylesheet" href="./weather/src/styles/slider.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="./weather/src/styles/welcome-window.css">
+    <link rel="stylesheet" href="./weather/src/styles/side-menu.css">
+    <link rel="stylesheet" href="./weather/src/styles/modals.css">
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 <body>
 <header class="header">
-    <div class="container">
-        <div class="menu " role="button">
-        <span class="menu__burger"></span>
+    <div class="container menu__wrapper">
+        <div class="menu">
+            <div class="menu__burger" role="button" aria-expanded="false" aria-controls="sideMenu">
+        <span class=""></span>
         </div>
+
+        <div class="history-modal" id="historyModal">
+            <div class="history-modal__content">
+                <div class="history-modal__header">
+                    <h2>История городов</h2>
+                    <button class="history-modal__close" aria-label="Закрыть">&times;</button>
+                </div>
+                <ul class="history-modal__list">
+                    <!-- сюда позже вставим города из localStorage -->
+                </ul>
+            </div>
+        </div>
+        </div>
+
+        
    </div>  
     <form action="" class="search__form">
         <input type="text" class="search__form__input" id="search" placeholder="Введите название города">
@@ -61,8 +79,8 @@
     </div>
     <div class="slider-wrapper">
         <div class="btn-wrapper">
-            <button class="slider__prevBtn"><img src="./line.svg" alt=""></button>
-            <button class="slider__nextBtn"><img src="./line.svg" alt=""></button>
+            <button class="slider__prevBtn"><img src="./arrow-left-svgrepo-com.svg" alt=""></button>
+            <button class="slider__nextBtn"><img src="./arrow-right-svgrepo-com-2.svg" alt=""></button>
         </div>
         <div class="weatherWeek slider-track">
             <div role="tabpanel" class="weatherWeek_tabs" aria-labelledby="tab-main" id="mainTabpanel"></div>
@@ -82,8 +100,8 @@
         </div>
     </div>
 </section>
-<section class="FAQ">
-    <h1>FAQ</h1>
+<section class="Faq">
+    <h1 class="Faq-Btn">FAQ</h1>
     <div>
         <div class="Faq-question">
             <p>WeatherApi</p>
@@ -100,7 +118,9 @@
       <li>Пример запроса 3</li>
     </ul>
   </aside> -->
-<section class="welcome-window">
+  <section class="welcome-modal">
+    <div class="welcome-modal__content">
+        <div class="welcome-window welcome-window-first active">
     <h1>Добро пожаловать </h1>
     <p>Здесь вы можете:</p>
     <ul>
@@ -116,30 +136,35 @@
     <li>Изучите текущие погодные условия и прогноз.</li>
 </ul>
 <div class="window-btn">
-    <button class="welcome-window_button">ДАЛЕЕ</button>
+    <button class="welcome-window__next">ДАЛЕЕ</button>
     <p class="window-page">1/2</p>
 </div>
-</section>
-<section class="welcome-window">
-    <h1>Настройка API-ключа</h2>
-        <p>Для получения данных о погоде необходим API-ключ.</p>
-        <ul>
-            <li>Перейдите на сайт OpenWeatherMap.</li>
-            <li>Зарегистрируйте аккаунт.</li>
-            <li>В личном кабинете создайте API-ключ.</li>
-            <li>Скопируйте полученный ключ.</li>
-            <li>Вставьте его в настройки приложения.</li>
-        </ul>
-        <p>После этого сервис сможет получать актуальные данные о погоде.</p>
-        <p>Готово! 🎉 Теперь вы можете пользоваться всеми возможностями приложения.</p>
-        <div>
-            <p>⚠️ Новый API-ключ может активироваться не сразу. В некоторых случаях активация занимает от нескольких минут до нескольких часов.</p>
-        </div>
-    <div class="window-btn">
-        <button class="welcome-window_button">Начать работу</button>
-        <p class="window-page">2/2</p>
     </div>
+    <div class="welcome-window welcome-window-second">
+        <h1>Настройка API-ключа</h1>
+            <p>Для получения данных о погоде необходим API-ключ.</p>
+            <ul>
+                <li>Перейдите на сайт WeatherMap.</li>
+                <li>Зарегистрируйте аккаунт.</li>
+                <li>В личном кабинете создайте API-ключ.</li>
+                <li>Скопируйте полученный ключ.</li>
+                <li>Вставьте его в настройки приложения.</li>
+            </ul>
+            <p>После этого сервис сможет получать актуальные данные о погоде.</p>
+            <p>Готово! 🎉 Теперь вы можете пользоваться всеми возможностями приложения.</p>
+            <div>
+                <p>⚠️ Новый API-ключ может активироваться не сразу. В некоторых случаях активация занимает от нескольких минут до нескольких часов.</p>
+            </div>
+        <div class="window-btn">
+            <button class="welcome-window__back">назад</button>
+            <button class="welcome-window__finish">Начать работу</button>
+            <p class="window-page">2/2</p>
+        </div>
+    </div> 
+</div>
+
 </section>
+
    
     <script type="module" src="./weather/src/js/main.js"></script>
 </body>

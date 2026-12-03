@@ -5,6 +5,7 @@
   }
 body{
     background-color: rgb(116, 193, 232);
+    /* background-color: rgb(116, 193, 232); */
 }
 #map { 
     width: 100%;
@@ -303,7 +304,7 @@ header{
 .slider .weather__info__block{
     margin: 3px;
 }
-.slider__prevBtn, .slider__nextBtn{
+.slider__prevBtn, .slider__nextBtn, .slider-btn--prev, .slider-btn--next{
     /* color: #fff;
     border: 2px solid #ffffff;
     border-radius: 10px;
@@ -345,10 +346,6 @@ position: absolute;
 }
 .slider__nextBtn{
     right: 0px;
-}
-
-.slider__nextBtn img{
-    transform: rotate(180deg);
 }
 /* Hover */
 .slider__prevBtn:hover,

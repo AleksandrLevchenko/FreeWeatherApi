@@ -1,7 +1,7 @@
-let navigationBtn=document.querySelectorAll('.location-image')
+let navigationBtn=document.querySelector('.location-image')
 
-navigationBtn.addEventlistener('click',()=>{
+navigationBtn.addEventListener('click',()=>{
     navigator.geolocation.getCurrentPosition((pos)=>{
-        loadWeatherByCoords(pos.coords.latitude,pos.coords.altitude)
+        loadWeatherByCoords(pos.coords.latitude,pos.coords.longitude)
     })
 })

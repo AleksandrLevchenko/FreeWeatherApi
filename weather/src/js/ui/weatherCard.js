@@ -31,14 +31,15 @@ export function renderWeatherCard({name,country,temp_c,condition,wind,visibility
 //удаление карточки и показ ошибки
 export function removeCard(container){
     const prevCard = document.querySelector('.weather')
-    const prevMap= document.querySelector('.map')
             if(prevCard){
-                container.innerHTML=''
+                prevCard.remove()
             }
 }
 
 export function showError(container,message){
-    console.log('error ',message)
+    console.log('error ',message);
+     container.innerHTML='';
+    // removeCard(container) можно реализовать и сообщение и карту, плохой вариант
     const html = `
     <section class="weather">
        <div class="weather__main-block">  
@@ -142,41 +143,25 @@ export function renderPolenForecast({icon,feelsLike}){
 }
 
 export function renderHoursForecast(forecastDays){
-    // let a=forecastDays[0].hour[0].condition.icon
-    // let b =forecastDays[0].hour[0].temp_c
-    // let c= forecastDays[0].hour.time
-    // const hours = forecastDays[0].hour[0];
-    // console.log(a)
-    // console.log(b)
-    // console.log(c)
+    
     const hours = forecastDays[0]?.hour ?? [];
     let nowHour = new Date().getHours();
 
-      return `
-      <div class="sliderDay__buttons">
-      <button class="slider-btn--prev"><img src="./line.svg" alt=""></button>
-      <button class="slider-btn--next"><img src="./line.svg" alt=""></button>
-      </div>
-      <ul class="forecast-hours">
-       ${hours.map((hour,index)=> `
-      
-       <li class="forecast-hours__item
-       ${index === nowHour ? 'forecast-hours__item--active' : ''}">
-            <p class="forecast-hours__time">
-                    ${hour.time.split(' ')[1]}
-            </p>
-            <img 
-                class="forecast-hours__icon"
-                src="${hour.condition?.icon ?? ''}" 
-                alt="${hour.condition?.text ?? ''}"
-            />
-            <p class="forecast-hours__temp">
-                ${hour.temp_c ?? '--'}°
-            </p>
-       </li> 
-      `).join('')}
-      </ul>
-      `;
+      return hours.map((hour, index) => `
+      <li class="forecast-hours__item ${index === nowHour ? 'forecast-hours__item--active' : ''}">
+           <p class="forecast-hours__time">
+               ${hour.time.split(' ')[1]}
+           </p>
+           <img 
+               class="forecast-hours__icon"
+               src="${hour.condition?.icon ?? ''}" 
+               alt="${hour.condition?.text ?? ''}"
+           />
+           <p class="forecast-hours__temp">
+               ${hour.temp_c ?? '--'}°
+           </p>
+      </li> 
+   `).join('');
     }
       
 
@@ -232,19 +217,10 @@ export function renderForecastDays(forecastDays){
 export function mountForecastDays(container, forecastDays){
     container.innerHTML = renderForecastDays(forecastDays);
 }
-export function mountForecastHours(container, forecastDays){
-    container.innerHTML = renderHoursForecast(forecastDays);
-}
-export function renderForecastHours(...forecastDay){
-    //передать массив форекас с данными на 3 дня
-    for(let i=0;i<forecastDay.length;i++){
-        return ` 
-        <div class="slider">
-            <p>${forecast.forecastDay.hour[i]}</p>
-            <img src="${forecast.forecastDay.condition.icon}" alt="">
-            <p>${forecastDay.day.maxtemp_c}</p>     
-        </div>
-    `
+// Перенаправляем вывод функции не в сам wrapper, а строго в ul-список часов
+export function mountForecastHours(sliderDayWrapper, forecastDays) {
+    const hoursTrack = sliderDayWrapper.querySelector('.forecast-hours');
+    if (hoursTrack) {
+        hoursTrack.innerHTML = renderHoursForecast(forecastDays);
     }
-    
 }

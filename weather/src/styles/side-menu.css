@@ -1,0 +1,41 @@
+.history-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px); /* для Safari */
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 1000;
+}
+
+.history-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.history-modal__header{
+    display: flex;
+    justify-content: space-between;
+}
+.history-modal__content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    width: min(400px, 90vw);
+    max-height: 70vh;
+    overflow-y: auto;
+
+    transform: scale(0.95);
+    transition: transform 0.25s ease;
+}
+
+.history-modal.active .history-modal__content {
+    transform: scale(1);
+    color: black;
+}

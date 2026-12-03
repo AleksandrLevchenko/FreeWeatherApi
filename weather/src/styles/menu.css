@@ -6,8 +6,10 @@
     width: 30px;
     height: 23px;
     z-index: 150;
+    color: #fbfbfb;
     }
     .menu__burger {
+        display: block;
         color: aliceblue;
         width: 30px;
         height: 2px;
@@ -40,3 +42,6 @@
         top: 50%;
         transform: rotate(45deg) translate(0,50%);
     }
+
+
+    
